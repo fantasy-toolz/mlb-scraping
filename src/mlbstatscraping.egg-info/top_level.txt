@@ -1,4 +1,0 @@
-fangraphs
-fantasypros
-fantasytoolz
-mlbstatscraping

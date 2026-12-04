@@ -2,6 +2,7 @@
 
 from fantasypros import fantasyprosscraper as fps
 from fantasytoolz import fantasytoolzscraper as fts
+from mlbapi import mlbapiscraper
 
 
 
@@ -39,3 +40,8 @@ def get_fantasytoolz_all_lineups(year):
 
 def get_fantasytoolz_date_matchups(date):
     return fts.get_date_matchups(date)
+
+
+def get_mlbapi_all_counting_stats(year, stat_type="batting"):
+    """Return a season of daily MLB batting or pitching counting stats."""
+    return mlbapiscraper.get_all_counting_stats(year, stat_type)
