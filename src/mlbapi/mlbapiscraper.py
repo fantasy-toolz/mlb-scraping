@@ -18,7 +18,7 @@ def _daily_hitting_row(split: dict) -> dict[str, object]:
     hits = int(stat.get("hits", 0))
 
     return {
-        "player_name": f"{player.get('lastName', '')}, {player.get('firstName', '')}".strip(", "),
+        "player_name": player["fullName"],
         "player_id": player["id"],
         "year": int(split["season"]),
         "Team": split.get("team", {}).get("name"),
