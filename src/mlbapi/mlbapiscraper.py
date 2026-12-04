@@ -171,3 +171,28 @@ def get_all_counting_stats(year: int | str, stat_type: str = "batting") -> pd.Da
             daily_frames.append(_prepare_daily_export(stats, stat_date, stat_type))
 
     return pd.concat(daily_frames, ignore_index=True) if daily_frames else pd.DataFrame()
+
+
+def summarize_counting_stats(daily_stats: pd.DataFrame) -> pd.DataFrame:
+    """Aggregate daily stats by player and season and recompute rate stats.
+
+    Team is the player's last recorded team in the supplied date window.
+    Pitching IP is expressed as decimal innings for rate calculations.
+    """
+    if daily_stats.empty:
+        return daily_stats.copy()
+
+    groups = daily_stats.sort_values("StatDate").groupby(["player_id", "Year"])
+    totals = groups[["Name", "Team"]].last().join(
+        groups.sum(numeric_only=True).drop(
+            columns=["year", "AVG", "IP", "ERA", "WHIP"], errors="ignore"
+        )
+    )
+    if "AB" in totals:
+        totals["AVG"] = totals["H"] / totals["AB"].where(totals["AB"].ne(0))
+    if "Outs" in totals:
+        totals["IP"] = totals["Outs"] / 3
+        innings = totals["IP"].where(totals["IP"].ne(0))
+        totals["ERA"] = 9 * totals["ER"] / innings
+        totals["WHIP"] = (totals["BB"] + totals["H"]) / innings
+    return totals.reset_index()

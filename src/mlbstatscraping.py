@@ -3,6 +3,7 @@
 from fantasypros import fantasyprosscraper as fps
 from fantasytoolz import fantasytoolzscraper as fts
 from mlbapi import mlbapiscraper
+from mlbapi.mlbapiscraper import summarize_counting_stats as summarize_counting_stats
 
 
 
